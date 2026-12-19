@@ -1,0 +1,41 @@
+{
+  "name": "gstin-validator",
+  "version": "1.0.0",
+  "description": "Validate Indian GSTINs and PANs offline - structure, state code, PAN segment and the mod-36 checksum.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "lint": "node scripts/self-check.ts"
+  },
+  "keywords": [
+    "gst",
+    "gstin",
+    "pan",
+    "india",
+    "validation",
+    "checksum",
+    "invoicing"
+  ],
+  "engines": {
+    "node": ">=23.6.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Vinay Kumar",
+    "url": "https://github.com/vinay-tr"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinay-tr/gstin-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vinay-tr/gstin-validator/issues"
+  }
+}
