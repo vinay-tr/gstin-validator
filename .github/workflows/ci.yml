@@ -22,8 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - name: Test
+      - name: Test (no install needed)
         run: npm test
-      - name: Type check (no build output)
+      - name: Type check
         if: matrix.node == 24
-        run: npx --yes typescript@5 tsc --noEmit --strict --module nodenext --moduleResolution nodenext --allowImportingTsExtensions --target es2022 src/index.ts test/gstin.test.ts
+        run: |
+          npm install --no-save --no-audit --no-fund typescript@5 @types/node@24
+          npx tsc --noEmit
