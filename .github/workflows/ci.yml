@@ -14,7 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [24, 22]
+        # 23.6+ because the source is TypeScript run through Node's built-in
+        # type stripping; there is no build step to fall back on.
+        node: [24, 23]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
