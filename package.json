@@ -4,15 +4,24 @@
   "description": "Validate Indian GSTINs and PANs offline - structure, state code, PAN segment and the mod-36 checksum.",
   "type": "module",
   "main": "./src/index.ts",
+  "bin": {
+    "gstin-validator": "dist/bin/cli.js"
+  },
   "exports": {
     ".": "./src/index.ts"
   },
   "files": [
-    "src"
+    "src",
+    "dist"
   ],
   "scripts": {
+    "prepack": "tsc --module nodenext --target es2022 --rewriteRelativeImportExtensions --outDir dist bin/cli.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
   },
   "keywords": [
     "gst",

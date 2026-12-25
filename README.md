@@ -21,6 +21,15 @@ validatePan("ABCPE1234F");
 // { valid: true, reasons: [], holderType: "Individual" }
 ```
 
+## Command line
+
+```bash
+# Example generated with buildGstin("29", "ABCPE1234F")
+npx gstin-validator 29ABCPE1234F1Z7
+```
+
+Pass one GSTIN to print its parsed parts as a table. Invalid input prints the validation reasons to stderr and exits with status 1. The check runs offline.
+
 ## Why another validator
 
 Most GSTIN validators are a regular expression. A regex cannot tell you that `29ABCDE1234F1Z5` fails the checksum, that state code `25` was never allotted, or that the 4th character of the embedded PAN says the holder is a company rather than an individual. This one checks all of it, in 15 characters, with no network call and no dependencies.
@@ -46,7 +55,7 @@ The test suite reproduces `27AAPFU0939F1ZV` (a GSTIN published in the portal's o
 
 ## Requirements
 
-- Node.js 23.6+ (the source is TypeScript, run directly through Node's built-in type stripping — there is no build step and no dependency to install).
+- Node.js 23.6+ (the source and tests run directly through Node's built-in type stripping).
 - For Node 20/22, add a bundler or use `tsx`.
 
 ## Development
@@ -54,6 +63,8 @@ The test suite reproduces `27AAPFU0939F1ZV` (a GSTIN published in the portal's o
 ```bash
 npm test     # node --test, no dependencies
 ```
+
+Run `npm install` before `npm pack`. The prepack step compiles the CLI and its imports to JavaScript because Node does not strip types inside `node_modules`. The package has no runtime dependencies.
 
 ## Licence
 
